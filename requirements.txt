@@ -1,5 +1,4 @@
 pandas>=2.1
 numpy>=1.26
 yfinance>=0.2.54
-# optional, nur für den Claude-Desk (python run.py --claude-desk 10):
-# anthropic
+anthropic>=2.15   # für den Claude-Desk (agent.py)

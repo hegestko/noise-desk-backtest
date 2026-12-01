@@ -1,3 +1,4 @@
+import pytest
 import pandas as pd
 
 from noisedesk import ledger
@@ -38,3 +39,18 @@ def test_live_mode_keeps_position_open():
         part = pd.concat([df[df.index.date != last_day], df[df.index.date == last_day].iloc[:cut]])
         res = run_backtest(part, Config(), live=True)
         assert all(t["reason"] != "BELL" or t["day"] != str(last_day) for t in res["trades"])
+
+
+def test_agent_guardrails_need_breakout_and_valid_stop():
+    import agent
+
+    day = {"bias": 1, "or_hi": 6010.0, "or_lo": 6000.0,
+           "close": [6030.0], "upper": [6025.0], "lower": [5990.0], "vwap": [6012.0]}
+    t, _ = agent.make_ticket(day, 0, 1)          # Ausbruch nach oben, passt zur grünen Kerze
+    assert t and t["stop"] == 6000.0 and t["target"] == 6330.0 and t["kind"] == "Normal"
+    assert agent.make_ticket(day, 0, -1)[0] is None   # Verkauf ohne Bruch unten: abgelehnt
+    day["close"] = [6020.0]                       # im Band
+    assert agent.make_ticket(day, 0, 1)[0] is None
+    day.update(close=[5980.0])                    # Bruch nach unten gegen die grüne Kerze: Override
+    t, _ = agent.make_ticket(day, 0, -1)
+    assert t and t["kind"] == "Momentum" and t["stop"] == 6012.0  # weiter entfernt: VWAP

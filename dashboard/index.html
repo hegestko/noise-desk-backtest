@@ -186,7 +186,7 @@ details p, details li { color: var(--muted); max-width: 75ch; }
   </section>
 
   <section class="panel">
-    <span class="label">Backtest, Variante "Wie im Video"</span>
+    <span class="label" id="statsLbl">Backtest, Variante "Wie im Video"</span>
     <div class="tiles" id="tiles"></div>
   </section>
 
@@ -264,7 +264,7 @@ async function boot() {
   // Kopf
   $("meta").textContent = `${D.meta.symbol} · ${D.meta.first_day} bis ${D.meta.last_day} · ${D.meta.n_days} Tage · Stand ${D.meta.generated}`;
   if (D.meta.synthetic) { $("dataBadge").hidden = false; $("foot").textContent = "Beispieldaten: künstliche Kurse zum Ausprobieren, sagen nichts über die echte Strategie. " + $("foot").textContent; }
-  if (D.meta.live) { $("modeBadge").textContent = "Live Papier"; }
+  if (D.meta.live) { $("modeBadge").textContent = D.meta.agent ? "Claude-Desk live" : "Live Papier"; }
 
   // Auswahl
   const tradeDays = new Set(M.trades.map((t) => t.day));
@@ -443,6 +443,8 @@ async function boot() {
     for (let i = 0; i < 8; i++) { const g = c.gates[i]; if (g.state === "SKIP") continue; route.push(i); if (g.state !== "PASS") break; }
     $("log").innerHTML = "";
     logLine(`${c.day} ${c.time} New York · Schluss ${fmt(c.price)} · Band ${fmt(c.lower)} bis ${fmt(c.upper)} · VWAP ${fmt(c.vwap)}`);
+    if (c.news) logLine(`NEWS ${c.news}`, "WAIT");
+    if (c.code_verdict) logLine(`Regelwerk im Code sagt ${c.code_verdict}${c.action ? `, Claude sagt ${c.action}` : ""}`);
     const shown = new Array(8).fill(null);
     const finish = () => {
       c.gates.forEach((g, i) => { if (!shown[i]) shown[i] = "SKIP"; });
@@ -493,6 +495,7 @@ async function boot() {
 
   // ---------- Kennzahlen ----------
   const S = M.stats;
+  if (D.meta.agent) $("statsLbl").textContent = "Claude-Desk, Papier-Trades bisher";
   const tile = (v, l, cls) => `<div class="panel tile"><div class="v ${cls || ""}">${v}</div><div class="s">${l}</div></div>`;
   $("tiles").innerHTML = S.n ? [
     tile(S.n, `Trades in ${D.meta.n_warm_days} handelbaren Tagen`),

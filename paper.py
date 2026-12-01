@@ -141,6 +141,8 @@ def main() -> None:
     ap.add_argument("--symbol", default="ES=F")
     ap.add_argument("--once", action="store_true", help="einmal prüfen und beenden")
     a = ap.parse_args()
+    from agent import load_env
+    load_env()
     PAPER.mkdir(exist_ok=True)
     print("Papiergeld-Modus. Keine echten Orders. Strg+C beendet.")
     while True:

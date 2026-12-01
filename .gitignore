@@ -6,3 +6,6 @@ paper/state.json
 dashboard/live.html
 dashboard/data.json
 .pytest_cache/
+dashboard/agent.html
+paper/agent_state.json
+paper/journal.csv

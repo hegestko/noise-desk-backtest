@@ -19,6 +19,43 @@ Ohne Internet oder zum Ausprobieren: `python run.py --source synthetic` (künstl
 
 Eine GitHub Action rechnet den Backtest werktags nach US-Börsenschluss neu und legt `dashboard/index.html` und `results/results.json` ins Repo. Starten kannst du sie auch von Hand unter Actions, "Backtest mit echten Kursen", "Run workflow".
 
+## Claude-Desk wie im Video
+
+Wie beim Creator schaut Claude während der US-Sitzung alle 30 Minuten auf den Markt und entscheidet selbst. Statt den Bildschirm zu steuern, bekommt Claude die Zahlen direkt: die 5-Minuten-Kerzen des Tages, Noise Band, VWAP, das Urteil des Regelwerks und aktuelle Schlagzeilen. Bei Bedarf sucht Claude selbst im Web nach News wie Earnings oder Fed-Terminen. Dann geht Claude die 8 Gates durch und sagt KAUF, VERKAUF, NICHTS, HALTEN oder AUSSTEIGEN, mit Begründung.
+
+Was der Code dabei festhält, egal was Claude sagt:
+- immer genau 1 MES (im Video waren es am Ende 30 Kontrakte ohne Stop, daran ist die Challenge gescheitert)
+- Stop ist Pflicht, Ziel 10R, ab +3R Stop auf Einstand, um 15:55 alles zu
+- Einstieg nur, wenn der Kurs außerhalb des Noise Bands schließt, höchstens 5 Trades am Tag
+- nur Papiergeld, es gibt keinen Broker
+
+**Einrichten (einmal):**
+
+1. API-Key holen: auf console.anthropic.com anmelden, unter Settings, API Keys einen Key erstellen und etwas Guthaben aufladen.
+2. Im Repo-Ordner die Vorlage kopieren und den Key eintragen:
+
+```bash
+cp .env.example .env
+# .env öffnen und ANTHROPIC_API_KEY=sk-ant-... eintragen
+```
+
+3. Optional Telegram eintragen (siehe unten), dann kommen Einstiege und Ausstiege aufs Handy.
+4. Testen, ob alles klappt. Claude bewertet den letzten Check, gebucht wird nichts:
+
+```bash
+python agent.py --test
+```
+
+**Starten:** an einem Handelstag ab 15:30 deutscher Zeit (9:30 New York)
+
+```bash
+python agent.py
+```
+
+Das Fenster offen lassen, Strg+C beendet. Der Rechner darf nicht schlafen, auf dem Mac hilft `caffeinate -i python agent.py`. `dashboard/agent.html` zeigt die Spinne mit Claudes Gates und Begründung, einfach im Browser neu laden. Die Papier-Trades stehen in `paper/agent_state.json`.
+
+**Kosten:** Claude wird bis zu 12 Mal am Tag gefragt. Geschätzt 1 bis 2 $ pro Handelstag, je nachdem wie oft Claude im Web sucht. `NOISE_WEB_SEARCH=0` in der `.env` schaltet die Websuche aus.
+
 ## Was der Creator gemacht hat
 
 Er handelt den Micro-S&P-Future (MES) im Papiergeld-Konto von TradingView. Claude schaut alle 30 Minuten auf den Chart und geht 8 Prüfungen durch. Startkapital 10 $, jeder Trade riskiert 10 %. Ein Treffer bei 10R verdoppelt das Konto. Er berichtet von 10 Verdopplungen in etwa einem Monat, danach war alles weg.
@@ -64,21 +101,15 @@ python paper.py
 
 Läuft während der US-Sitzung (15:30 bis 22:00 deutscher Zeit). Alle 5 Minuten holt es neue Kurse von Yahoo, prüft die Regeln und bucht Papier-Trades in `paper/journal.csv`. `dashboard/live.html` zeigt den heutigen Stand, einfach neu laden. Yahoo liefert Futures-Kurse etwa 10 Minuten verzögert.
 
-### Telegram (optional)
+### Telegram (optional, für agent.py und paper.py)
 
 1. In Telegram mit `@BotFather` einen eigenen Bot anlegen (`/newbot`), der Bot-Token kommt als Antwort.
 2. Dem neuen Bot eine Nachricht schicken, dann `https://api.telegram.org/bot<TOKEN>/getUpdates` im Browser öffnen und die `chat.id` ablesen.
-3. Vor dem Start setzen:
+3. Beides in die `.env` eintragen (`TELEGRAM_BOT_TOKEN=...` und `TELEGRAM_CHAT_ID=...`).
 
-```bash
-export TELEGRAM_BOT_TOKEN="..."
-export TELEGRAM_CHAT_ID="..."
-python paper.py
-```
+Dann kommt jeder Einstieg, jeder Ausstieg und der Tagesabschluss als Nachricht.
 
-Dann kommt jede Einstiegs- und Ausstiegsentscheidung als Nachricht.
-
-## Claude als Desk (optional)
+## Claude im Backtest (optional)
 
 Im Video entscheidet Claude selbst. Hier entscheidet der Code nach festen Regeln, und Claude kann zum Vergleich gefragt werden:
 
@@ -102,11 +133,12 @@ Claude bekommt zu 10 Checks dieselben Zahlen und gibt sein eigenes Urteil ab. Da
 
 ```
 run.py                  Backtest starten, Dashboard bauen
-paper.py                Papiergeld-Modus live
+agent.py                Claude-Desk live wie im Video (Papiergeld)
+paper.py                Papiergeld live nur mit festen Regeln, ohne Claude
 noisedesk/strategy.py   Regeln und die 8 Gates
 noisedesk/ledger.py     10-$-Challenge und Kennzahlen
 noisedesk/data.py       Kurse laden (Yahoo, CSV, künstlich)
-noisedesk/desk.py       optional: Claude als Desk
+noisedesk/desk.py       Claudes Anweisungen und Entscheidungen
 dashboard/template.html Spinnen-Dashboard
 tests/                  pytest
 ```

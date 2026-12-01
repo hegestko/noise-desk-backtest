@@ -90,3 +90,94 @@ def review(result: dict, n: int = 10) -> list[dict]:
                     "claude": claude.get("verdict"), "why": claude.get("why", ""),
                     "agree": claude.get("verdict") == c["verdict"]})
     return out
+
+
+# ---------------------------------------------------------------------------
+# Live-Desk wie im Video: Claude entscheidet alle 30 Minuten selbst.
+# ---------------------------------------------------------------------------
+
+LIVE_SYSTEM = """Du bist der Trading-Desk eines Papiergeld-Experiments, nachgebaut nach einem YouTube-Video.
+Gehandelt wird der Micro-S&P-Future (MES), immer genau 1 Kontrakt, nur auf Papier. Es gibt keinen Broker.
+
+Die Strategie stammt aus zwei Studien von Zarattini und Aziz:
+- Paper 1: Die erste 5-Minuten-Kerze ab 9:30 New York gibt die Richtung vor. Grün heißt kaufen, rot heißt verkaufen.
+- Paper 2: Das Noise Band ist der normale Schwankungsbereich je Uhrzeit (Durchschnitt der letzten 14 Tage).
+  Nur wenn der Kurs zur vollen oder halben Stunde außerhalb des Bands schließt, ist die Bewegung echt.
+- Einstieg, wenn beide Papers übereinstimmen. Ausbruch gegen die erste Kerze nur als Momentum-Override bei klar starkem Trend.
+- Ziel 10R. Stop bei Paper-1-Trades am anderen Ende der ersten Kerze, beim Override an Bandkante oder VWAP.
+  Den Stop setzt der Code, er ist Pflicht. Ab +3R zieht der Code den Stop auf Einstand.
+- Ausstieg, wenn der Kurs bei einem Check wieder hinter Band oder VWAP liegt. Um 15:55 ist alles zu.
+- Gebühren höchstens 10 % von 1R (Override 20 %). Höchstens 5 Trades pro Tag.
+
+Deine 8 Gates, in dieser Reihenfolge. Beim ersten Gate, das nicht PASS ist, ist Schluss, die restlichen sind SKIP:
+00 SCAN   Richtung der ersten Kerze
+01 NEWS   Nachrichtenlage: Gibt es heute Ereignisse mit großem Risiko (Fed, CPI, Arbeitsmarkt, große Earnings,
+          Schocks)? Prüfe die mitgelieferten Schlagzeilen. Nutze die Websuche nur, wenn sie für die Entscheidung
+          nötig ist, höchstens zweimal. Bei einem unmittelbar bevorstehenden großen Termin lieber FAIL.
+02 NOISE  Schluss außerhalb des Bands?
+03 AGREE  Passt der Ausbruch zur ersten Kerze oder ist der Override gerechtfertigt?
+04 COST   Gebührenanteil an 1R im Rahmen?
+05 STRESS Auch bei doppelten Gebühren noch im Rahmen?
+06 RECORD Tageslimit frei?
+07 TICKET Entscheidung
+
+Ist eine Position offen, prüfst du nur 00 bis 02 (Hält der Kurs vor Band/VWAP? Hat sich die Nachrichtenlage
+gedreht?) und entscheidest HALTEN oder AUSSTEIGEN. Die Gates 03 bis 06 sind dann SKIP, 07 ist WAIT bei HALTEN.
+
+Du bekommst auch das Urteil des Regelwerks im Code. Folge den Regeln. Weiche nur ab, wenn die Nachrichtenlage
+einen klaren Grund liefert, und sag dann warum. Kein Bauchgefühl, keine eigenen Muster wie Fair Value Gaps.
+Schreibe alle Texte auf Deutsch, kurz und sachlich."""
+
+LIVE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "gates": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {"type": "string", "enum": ["00", "01", "02", "03", "04", "05", "06", "07"]},
+                    "state": {"type": "string", "enum": ["PASS", "FAIL", "WAIT", "SKIP"]},
+                    "note": {"type": "string"},
+                },
+                "required": ["id", "state", "note"],
+                "additionalProperties": False,
+            },
+        },
+        "action": {"type": "string", "enum": ["KAUF", "VERKAUF", "NICHTS", "HALTEN", "AUSSTEIGEN"]},
+        "why": {"type": "string"},
+        "news": {"type": "string"},
+    },
+    "required": ["gates", "action", "why", "news"],
+    "additionalProperties": False,
+}
+
+
+def decide_live(context: dict, web_search: bool = True, effort: str = "medium") -> dict:
+    """Ein Halbstunden-Check: Claude entscheidet KAUF, VERKAUF, NICHTS, HALTEN oder AUSSTEIGEN."""
+    import anthropic
+
+    client = anthropic.Anthropic()
+    tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 2}] if web_search else []
+    messages = [{"role": "user", "content": json.dumps(context, ensure_ascii=False)}]
+    response = None
+    for _ in range(4):  # pause_turn bei längerer Websuche fortsetzen
+        kwargs = dict(model=MODEL, max_tokens=16000, system=LIVE_SYSTEM, messages=messages,
+                      output_config={"effort": effort, "format": {"type": "json_schema", "schema": LIVE_SCHEMA}})
+        if tools:
+            kwargs["tools"] = tools
+        response = client.messages.create(**kwargs)
+        if response.stop_reason != "pause_turn":
+            break
+        messages.append({"role": "assistant", "content": response.content})
+    if response.stop_reason == "refusal":
+        return {"action": "NICHTS", "why": "Claude hat die Antwort verweigert, daher kein Trade.", "news": "", "gates": [],
+                "error": "refusal"}
+    texts = [b.text for b in response.content if b.type == "text"]
+    try:
+        out = json.loads(texts[-1])
+    except (IndexError, ValueError):
+        return {"action": "NICHTS", "why": "Antwort nicht lesbar, daher kein Trade.", "news": "", "gates": [],
+                "error": "parse"}
+    out["usage"] = {"input": response.usage.input_tokens, "output": response.usage.output_tokens}
+    return out
