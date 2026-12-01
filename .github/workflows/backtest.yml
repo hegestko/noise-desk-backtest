@@ -1,0 +1,29 @@
+name: Backtest mit echten Kursen
+
+# Holt die letzten ~60 Tage 5-Minuten-Kurse von Yahoo, rechnet den Backtest und legt
+# dashboard/index.html und results/results.json ins Repo. Nur Simulation, kein Broker.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 22 * * 1-5"   # werktags nach US-Börsenschluss (UTC)
+
+permissions:
+  contents: write
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python run.py --source yfinance
+      - name: Ergebnis ins Repo legen
+        run: |
+          git config user.name "noise-desk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dashboard/index.html results/results.json
+          git diff --cached --quiet || git commit -m "Backtest-Ergebnis $(date -u +%Y-%m-%d)"
+          git push

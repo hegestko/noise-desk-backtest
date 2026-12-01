@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+paper/state.json
+dashboard/live.html
+dashboard/data.json
+.pytest_cache/
