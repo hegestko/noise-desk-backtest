@@ -59,7 +59,7 @@ def stats(trades: list[dict], point_value: float = 5.0) -> dict:
         "equity_1mes_usd": [round(float(x), 2) for x in eq],
         "exits": reasons,
         "momentum_trades": sum(1 for t in trades if t["kind"] == "Momentum"),
-        "target_hits": reasons.get("ZIEL 10R", 0),
+        "target_hits": sum(v for k, v in reasons.items() if k.startswith("ZIEL")),
     }
 
 

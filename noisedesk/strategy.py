@@ -141,6 +141,7 @@ def run_backtest(df: pd.DataFrame, cfg: Config, live: bool = False) -> dict:
 
         pos: _Pos | None = None
         trades_today = 0
+        target_label = f"ZIEL {cfg.target_r:g}R"
         marks: list[dict] = []
 
         def close_pos(i: int, price: float, reason: str):
@@ -168,12 +169,12 @@ def run_backtest(df: pd.DataFrame, cfg: Config, live: bool = False) -> dict:
                     if lo[i] <= pos.stop:
                         close_pos(i, min(o[i], pos.stop), "BREAKEVEN" if pos.be_armed else "STOP")
                     elif h[i] >= t.target:
-                        close_pos(i, max(o[i], t.target), "ZIEL 10R")
+                        close_pos(i, max(o[i], t.target), target_label)
                 else:
                     if h[i] >= pos.stop:
                         close_pos(i, max(o[i], pos.stop), "BREAKEVEN" if pos.be_armed else "STOP")
                     elif lo[i] <= t.target:
-                        close_pos(i, min(o[i], t.target), "ZIEL 10R")
+                        close_pos(i, min(o[i], t.target), target_label)
                 # Stop auf Einstand bei +3R (gilt ab der nächsten Kerze)
                 if pos is not None and not pos.be_armed:
                     favorable = (h[i] - t.entry) if d == 1 else (t.entry - lo[i])
