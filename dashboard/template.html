@@ -124,7 +124,7 @@ details p, details li { color: var(--muted); max-width: 75ch; }
 @media (max-width: 900px) {
   .crawl-grid, .row2, .row3 { grid-template-columns: minmax(0, 1fr); }
   #web { height: 360px; }
-  .stage .overlay-tl .big { font-size: 24px; }
+  .stage .overlay-tl .big { font-size: 20px; }
 }
 </style>
 
@@ -296,7 +296,7 @@ async function boot() {
   let G = null; // Geometrie
   function geometry() {
     const { ctx, w, h } = setupCanvas(web);
-    const cx = w / 2, cy = h / 2 + 14, rx = Math.min(w * 0.38, 420), ry = h * 0.34, s = Math.min(1, w / 700) * 0.7 + 0.3;
+    const cx = w / 2, cy = h / 2 + (w < 600 ? 34 : 16), rx = Math.min(w * 0.38, 420), ry = h * (w < 600 ? 0.31 : 0.34), s = Math.min(1, w / 700) * 0.7 + 0.3;
     const mk = (x, y, n, seed, spread) => { const r = rng(seed), dots = [];
       for (let i = 0; i < n; i++) { const a = r() * Math.PI * 2, d = Math.sqrt(r()) * spread * s; dots.push({ x: x + Math.cos(a) * d, y: y + Math.sin(a) * d * 0.8, tw: r() * 6.28 }); }
       dots.forEach((p) => { p.nb = dots.map((q, j) => [j, (q.x - p.x) ** 2 + (q.y - p.y) ** 2]).sort((a, b) => a[1] - b[1]).slice(1, 3).map((v) => v[0]); });
