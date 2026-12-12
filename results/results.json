@@ -1,27 +1,27 @@
 {
  "meta": {
-  "generated": "2026-12-11 11:45 UTC",
+  "generated": "2026-12-12 11:57 UTC",
   "source": "yfinance",
   "symbol": "ES=F",
   "synthetic": false,
   "live": false,
   "first_day": "2026-10-02",
-  "last_day": "2026-12-10",
-  "n_days": 48,
-  "n_warm_days": 34
+  "last_day": "2026-12-11",
+  "n_days": 49,
+  "n_warm_days": 35
  },
  "variants": [
   {
    "name": "Wie im Video",
    "stats": {
-    "n": 35,
-    "win_rate": 0.314,
-    "avg_r": -0.086,
-    "sum_r": -3.0,
+    "n": 36,
+    "win_rate": 0.333,
+    "avg_r": -0.083,
+    "sum_r": -2.98,
     "best_r": 2.07,
     "worst_r": -3.93,
     "profit_factor": 0.76,
-    "pnl_1mes_usd": 960.97,
+    "pnl_1mes_usd": 965.97,
     "max_drawdown_1mes_usd": 1214.03,
     "equity_1mes_usd": [
      -73.75,
@@ -58,10 +58,11 @@
      480.97,
      518.47,
      404.72,
-     960.97
+     960.97,
+     965.97
     ],
     "exits": {
-     "NOISE EXIT": 21,
+     "NOISE EXIT": 22,
      "BREAKEVEN": 1,
      "STOP": 2,
      "BELL": 11
@@ -85,7 +86,7 @@
    "challenge_free": {
     "start": 10.0,
     "risk_frac": 0.1,
-    "final": 6.14,
+    "final": 6.16,
     "peak": 10.0,
     "max_doubles": 0,
     "doubles_now": 0,
@@ -126,7 +127,8 @@
      5.26,
      5.33,
      5.09,
-     6.14
+     6.14,
+     6.16
     ]
    },
    "attempts": [
@@ -339,10 +341,10 @@
     },
     {
      "from_trade": 34,
-     "trades": 1,
+     "trades": 2,
      "start_day": "2026-12-10",
-     "peak": 12.07,
-     "final": 12.07,
+     "peak": 12.09,
+     "final": 12.09,
      "max_doubles": 0,
      "busted": false
     }
@@ -351,17 +353,17 @@
   {
    "name": "Ohne Momentum-Override",
    "stats": {
-    "n": 23,
-    "win_rate": 0.348,
-    "avg_r": -0.089,
-    "sum_r": -2.05,
+    "n": 24,
+    "win_rate": 0.375,
+    "avg_r": -0.085,
+    "sum_r": -2.03,
     "best_r": 1.78,
     "worst_r": -3.93,
     "profit_factor": 0.74,
-    "pnl_1mes_usd": 742.5,
+    "pnl_1mes_usd": 747.5,
     "max_drawdown_1mes_usd": 927.5,
     "exits": {
-     "NOISE EXIT": 15,
+     "NOISE EXIT": 16,
      "BELL": 7,
      "STOP": 1
     },
@@ -380,7 +382,7 @@
    "challenge_free": {
     "start": 10.0,
     "risk_frac": 0.1,
-    "final": 7.03,
+    "final": 7.04,
     "peak": 10.06,
     "max_doubles": 0,
     "doubles_now": 0,
@@ -521,23 +523,32 @@
      "final": 9.68,
      "max_doubles": 0,
      "busted": true
+    },
+    {
+     "from_trade": 23,
+     "trades": 1,
+     "start_day": "2026-12-11",
+     "peak": 10.02,
+     "final": 10.02,
+     "max_doubles": 0,
+     "busted": false
     }
    ]
   },
   {
    "name": "Band x1,5",
    "stats": {
-    "n": 24,
-    "win_rate": 0.375,
-    "avg_r": -0.004,
-    "sum_r": -0.11,
+    "n": 25,
+    "win_rate": 0.36,
+    "avg_r": -0.012,
+    "sum_r": -0.3,
     "best_r": 2.07,
     "worst_r": -3.21,
-    "profit_factor": 0.98,
-    "pnl_1mes_usd": 1093.52,
+    "profit_factor": 0.96,
+    "pnl_1mes_usd": 1024.77,
     "max_drawdown_1mes_usd": 1162.73,
     "exits": {
-     "NOISE EXIT": 15,
+     "NOISE EXIT": 16,
      "STOP": 2,
      "BELL": 7
     },
@@ -556,7 +567,7 @@
    "challenge_free": {
     "start": 10.0,
     "risk_frac": 0.1,
-    "final": 8.76,
+    "final": 8.6,
     "peak": 10.07,
     "max_doubles": 0,
     "doubles_now": 0,
@@ -691,29 +702,29 @@
     },
     {
      "from_trade": 21,
-     "trades": 3,
+     "trades": 4,
      "start_day": "2026-11-19",
      "peak": 13.27,
-     "final": 13.27,
+     "final": 13.02,
      "max_doubles": 0,
-     "busted": false
+     "busted": true
     }
    ]
   },
   {
    "name": "Ziel 3R statt 10R",
    "stats": {
-    "n": 36,
-    "win_rate": 0.333,
-    "avg_r": 0.032,
-    "sum_r": 1.14,
+    "n": 37,
+    "win_rate": 0.351,
+    "avg_r": 0.031,
+    "sum_r": 1.16,
     "best_r": 2.89,
     "worst_r": -3.93,
     "profit_factor": 1.09,
-    "pnl_1mes_usd": 980.7,
+    "pnl_1mes_usd": 985.7,
     "max_drawdown_1mes_usd": 1205.84,
     "exits": {
-     "NOISE EXIT": 20,
+     "NOISE EXIT": 21,
      "ZIEL 3R": 2,
      "STOP": 3,
      "BELL": 11
@@ -733,7 +744,7 @@
    "challenge_free": {
     "start": 10.0,
     "risk_frac": 0.1,
-    "final": 8.64,
+    "final": 8.66,
     "peak": 12.2,
     "max_doubles": 0,
     "doubles_now": 0,
@@ -958,10 +969,10 @@
     },
     {
      "from_trade": 35,
-     "trades": 1,
+     "trades": 2,
      "start_day": "2026-12-10",
-     "peak": 12.07,
-     "final": 12.07,
+     "peak": 12.09,
+     "final": 12.09,
      "max_doubles": 0,
      "busted": false
     }
@@ -970,22 +981,22 @@
  ],
  "buy_hold": {
   "from": "2026-10-22",
-  "to": "2026-12-10",
-  "pts": -678.25,
-  "usd_1mes": -3391.25
+  "to": "2026-12-11",
+  "pts": -661.75,
+  "usd_1mes": -3308.75
  },
  "desk": null,
  "main": {
   "name": "Wie im Video",
   "stats": {
-   "n": 35,
-   "win_rate": 0.314,
-   "avg_r": -0.086,
-   "sum_r": -3.0,
+   "n": 36,
+   "win_rate": 0.333,
+   "avg_r": -0.083,
+   "sum_r": -2.98,
    "best_r": 2.07,
    "worst_r": -3.93,
    "profit_factor": 0.76,
-   "pnl_1mes_usd": 960.97,
+   "pnl_1mes_usd": 965.97,
    "max_drawdown_1mes_usd": 1214.03,
    "equity_1mes_usd": [
     -73.75,
@@ -1022,10 +1033,11 @@
     480.97,
     518.47,
     404.72,
-    960.97
+    960.97,
+    965.97
    ],
    "exits": {
-    "NOISE EXIT": 21,
+    "NOISE EXIT": 22,
     "BREAKEVEN": 1,
     "STOP": 2,
     "BELL": 11
@@ -1049,7 +1061,7 @@
   "challenge_free": {
    "start": 10.0,
    "risk_frac": 0.1,
-   "final": 6.14,
+   "final": 6.16,
    "peak": 10.0,
    "max_doubles": 0,
    "doubles_now": 0,
@@ -1090,7 +1102,8 @@
     5.26,
     5.33,
     5.09,
-    6.14
+    6.14,
+    6.16
    ]
   },
   "attempts": [
@@ -1303,10 +1316,10 @@
    },
    {
     "from_trade": 34,
-    "trades": 1,
+    "trades": 2,
     "start_day": "2026-12-10",
-    "peak": 12.07,
-    "final": 12.07,
+    "peak": 12.09,
+    "final": 12.09,
     "max_doubles": 0,
     "busted": false
    }
@@ -1906,6 +1919,23 @@
     "pts": 112.0,
     "r_net": 2.0706546958376664,
     "pnl_usd": 556.25
+   },
+   {
+    "day": "2026-12-11",
+    "side": "LONG",
+    "kind": "Normal",
+    "entry_time": "11:00",
+    "entry": 7093.5,
+    "stop": 7041.75,
+    "target": 7611.0,
+    "risk_pts": 51.75,
+    "exit_time": "14:30",
+    "exit": 7095.25,
+    "reason": "NOISE EXIT",
+    "breakeven": false,
+    "pts": 1.75,
+    "r_net": 0.01932367149758454,
+    "pnl_usd": 5.0
    }
   ],
   "config": {
