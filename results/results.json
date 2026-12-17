@@ -1,27 +1,27 @@
 {
  "meta": {
-  "generated": "2026-12-16 09:56 UTC",
+  "generated": "2026-12-17 02:44 UTC",
   "source": "yfinance",
   "symbol": "ES=F",
   "synthetic": false,
   "live": false,
   "first_day": "2026-10-07",
-  "last_day": "2026-12-15",
-  "n_days": 48,
-  "n_warm_days": 34
+  "last_day": "2026-12-16",
+  "n_days": 49,
+  "n_warm_days": 35
  },
  "variants": [
   {
    "name": "Wie im Video",
    "stats": {
-    "n": 35,
-    "win_rate": 0.371,
-    "avg_r": -0.042,
-    "sum_r": -1.47,
+    "n": 36,
+    "win_rate": 0.361,
+    "avg_r": -0.049,
+    "sum_r": -1.75,
     "best_r": 2.07,
     "worst_r": -3.91,
-    "profit_factor": 0.87,
-    "pnl_1mes_usd": 1235.0,
+    "profit_factor": 0.85,
+    "pnl_1mes_usd": 1153.75,
     "max_drawdown_1mes_usd": 1048.75,
     "equity_1mes_usd": [
      -68.75,
@@ -58,14 +58,15 @@
      1020.0,
      1008.75,
      1051.25,
-     1235.0
+     1235.0,
+     1153.75
     ],
     "exits": {
      "NOISE EXIT": 23,
      "STOP": 1,
-     "BELL": 11
+     "BELL": 12
     },
-    "momentum_trades": 9,
+    "momentum_trades": 10,
     "target_hits": 0
    },
    "challenge": {
@@ -84,7 +85,7 @@
    "challenge_free": {
     "start": 10.0,
     "risk_frac": 0.1,
-    "final": 7.21,
+    "final": 7.01,
     "peak": 10.0,
     "max_doubles": 0,
     "doubles_now": 0,
@@ -125,7 +126,8 @@
      6.89,
      6.87,
      6.95,
-     7.21
+     7.21,
+     7.01
     ]
    },
    "attempts": [
@@ -329,12 +331,12 @@
     },
     {
      "from_trade": 33,
-     "trades": 2,
+     "trades": 3,
      "start_day": "2026-12-15",
      "peak": 10.49,
-     "final": 10.49,
+     "final": 10.2,
      "max_doubles": 0,
-     "busted": false
+     "busted": true
     }
    ]
   },
@@ -711,22 +713,22 @@
   {
    "name": "Ziel 3R statt 10R",
    "stats": {
-    "n": 36,
-    "win_rate": 0.361,
-    "avg_r": -0.007,
-    "sum_r": -0.27,
+    "n": 37,
+    "win_rate": 0.351,
+    "avg_r": -0.015,
+    "sum_r": -0.55,
     "best_r": 2.89,
     "worst_r": -3.91,
-    "profit_factor": 0.98,
-    "pnl_1mes_usd": 1170.24,
+    "profit_factor": 0.96,
+    "pnl_1mes_usd": 1088.99,
     "max_drawdown_1mes_usd": 1113.51,
     "exits": {
      "NOISE EXIT": 22,
      "STOP": 2,
-     "BELL": 11,
+     "BELL": 12,
      "ZIEL 3R": 1
     },
-    "momentum_trades": 10,
+    "momentum_trades": 11,
     "target_hits": 1
    },
    "challenge": {
@@ -741,7 +743,7 @@
    "challenge_free": {
     "start": 10.0,
     "risk_frac": 0.1,
-    "final": 7.82,
+    "final": 7.6,
     "peak": 10.0,
     "max_doubles": 0,
     "doubles_now": 0,
@@ -957,34 +959,34 @@
     },
     {
      "from_trade": 34,
-     "trades": 2,
+     "trades": 3,
      "start_day": "2026-12-15",
      "peak": 10.49,
-     "final": 10.49,
+     "final": 10.2,
      "max_doubles": 0,
-     "busted": false
+     "busted": true
     }
    ]
   }
  ],
  "buy_hold": {
   "from": "2026-10-27",
-  "to": "2026-12-15",
-  "pts": -776.5,
-  "usd_1mes": -3882.5
+  "to": "2026-12-16",
+  "pts": -703.5,
+  "usd_1mes": -3517.5
  },
  "desk": null,
  "main": {
   "name": "Wie im Video",
   "stats": {
-   "n": 35,
-   "win_rate": 0.371,
-   "avg_r": -0.042,
-   "sum_r": -1.47,
+   "n": 36,
+   "win_rate": 0.361,
+   "avg_r": -0.049,
+   "sum_r": -1.75,
    "best_r": 2.07,
    "worst_r": -3.91,
-   "profit_factor": 0.87,
-   "pnl_1mes_usd": 1235.0,
+   "profit_factor": 0.85,
+   "pnl_1mes_usd": 1153.75,
    "max_drawdown_1mes_usd": 1048.75,
    "equity_1mes_usd": [
     -68.75,
@@ -1021,14 +1023,15 @@
     1020.0,
     1008.75,
     1051.25,
-    1235.0
+    1235.0,
+    1153.75
    ],
    "exits": {
     "NOISE EXIT": 23,
     "STOP": 1,
-    "BELL": 11
+    "BELL": 12
    },
-   "momentum_trades": 9,
+   "momentum_trades": 10,
    "target_hits": 0
   },
   "challenge": {
@@ -1047,7 +1050,7 @@
   "challenge_free": {
    "start": 10.0,
    "risk_frac": 0.1,
-   "final": 7.21,
+   "final": 7.01,
    "peak": 10.0,
    "max_doubles": 0,
    "doubles_now": 0,
@@ -1088,7 +1091,8 @@
     6.89,
     6.87,
     6.95,
-    7.21
+    7.21,
+    7.01
    ]
   },
   "attempts": [
@@ -1292,12 +1296,12 @@
    },
    {
     "from_trade": 33,
-    "trades": 2,
+    "trades": 3,
     "start_day": "2026-12-15",
     "peak": 10.49,
-    "final": 10.49,
+    "final": 10.2,
     "max_doubles": 0,
-    "busted": false
+    "busted": true
    }
   ],
   "trades": [
@@ -1895,6 +1899,23 @@
     "pts": 37.5,
     "r_net": 0.3721518987341772,
     "pnl_usd": 183.75
+   },
+   {
+    "day": "2026-12-16",
+    "side": "LONG",
+    "kind": "Momentum",
+    "entry_time": "14:00",
+    "entry": 7046.75,
+    "stop": 6988.030734606047,
+    "target": 7633.942653939528,
+    "risk_pts": 58.71926539395281,
+    "exit_time": "16:00",
+    "exit": 7031.25,
+    "reason": "BELL",
+    "breakeven": false,
+    "pts": -15.5,
+    "r_net": -0.2767405193334299,
+    "pnl_usd": -81.25
    }
   ],
   "config": {
