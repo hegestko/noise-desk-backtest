@@ -1,12 +1,12 @@
 {
  "meta": {
-  "generated": "2026-12-23 02:50 UTC",
+  "generated": "2026-12-24 02:53 UTC",
   "source": "yfinance",
   "symbol": "ES=F",
   "synthetic": false,
   "live": false,
-  "first_day": "2026-10-13",
-  "last_day": "2026-12-22",
+  "first_day": "2026-10-14",
+  "last_day": "2026-12-23",
   "n_days": 49,
   "n_warm_days": 35
  },
@@ -14,131 +14,128 @@
   {
    "name": "Wie im Video",
    "stats": {
-    "n": 34,
-    "win_rate": 0.441,
-    "avg_r": 0.195,
-    "sum_r": 6.65,
+    "n": 33,
+    "win_rate": 0.424,
+    "avg_r": 0.179,
+    "sum_r": 5.92,
     "best_r": 2.07,
     "worst_r": -0.74,
-    "profit_factor": 2.05,
-    "pnl_1mes_usd": 2778.75,
+    "profit_factor": 1.94,
+    "pnl_1mes_usd": 2753.75,
     "max_drawdown_1mes_usd": 351.25,
     "equity_1mes_usd": [
-     25.0,
-     57.5,
-     8.75,
-     -13.75,
-     -76.25,
-     -170.0,
-     888.75,
-     708.75,
-     950.0,
-     855.0,
-     956.25,
-     940.0,
-     1107.5,
-     1005.0,
-     910.0,
-     832.5,
-     756.25,
-     1048.75,
-     1770.0,
-     1747.5,
-     1677.5,
-     1585.0,
-     1525.0,
-     1562.5,
-     1448.75,
-     2005.0,
-     2010.0,
-     1908.75,
-     1898.75,
-     1943.75,
-     2127.5,
-     2046.25,
-     2473.75,
-     2778.75
+     32.5,
+     -16.25,
+     -38.75,
+     -101.25,
+     -195.0,
+     863.75,
+     683.75,
+     925.0,
+     830.0,
+     931.25,
+     915.0,
+     1082.5,
+     980.0,
+     885.0,
+     807.5,
+     731.25,
+     1023.75,
+     1745.0,
+     1722.5,
+     1652.5,
+     1560.0,
+     1500.0,
+     1537.5,
+     1423.75,
+     1980.0,
+     1985.0,
+     1883.75,
+     1873.75,
+     1918.75,
+     2102.5,
+     2021.25,
+     2448.75,
+     2753.75
     ],
     "exits": {
-     "NOISE EXIT": 21,
+     "NOISE EXIT": 20,
      "BELL": 13
     },
-    "momentum_trades": 11,
+    "momentum_trades": 10,
     "target_hits": 0
    },
    "challenge": {
     "start": 10.0,
     "risk_frac": 0.1,
-    "final": 10.92,
-    "peak": 11.2,
+    "final": 10.18,
+    "peak": 10.44,
     "max_doubles": 0,
     "doubles_now": 0,
-    "bust_trade": 2,
+    "bust_trade": 1,
     "path": [
      10.0,
-     10.73,
-     11.2,
-     10.92
+     10.44,
+     10.18
     ]
    },
    "challenge_free": {
     "start": 10.0,
     "risk_frac": 0.1,
-    "final": 17.66,
-    "peak": 17.66,
+    "final": 16.46,
+    "peak": 16.46,
     "max_doubles": 0,
     "doubles_now": 0,
     "bust_trade": null,
     "path": [
      10.0,
-     10.73,
-     11.2,
-     10.92,
+     10.44,
+     10.18,
+     10.04,
+     9.67,
+     9.08,
+     10.7,
+     10.05,
      10.77,
-     10.37,
-     9.74,
-     11.47,
-     10.78,
-     11.55,
-     11.0,
-     11.38,
-     11.28,
-     11.87,
-     11.55,
-     11.26,
-     11.04,
-     10.83,
-     11.71,
-     13.76,
-     13.64,
-     12.64,
-     12.04,
-     11.76,
-     11.92,
-     11.38,
-     13.74,
-     13.77,
-     12.97,
-     12.93,
-     13.09,
-     13.58,
-     13.2,
-     15.04,
-     17.66
+     10.26,
+     10.62,
+     10.51,
+     11.07,
+     10.77,
+     10.5,
+     10.29,
+     10.1,
+     10.92,
+     12.83,
+     12.72,
+     11.78,
+     11.22,
+     10.96,
+     11.11,
+     10.62,
+     12.81,
+     12.84,
+     12.1,
+     12.06,
+     12.2,
+     12.66,
+     12.31,
+     14.02,
+     16.46
     ]
    },
    "attempts": [
     {
      "from_trade": 0,
-     "trades": 3,
-     "start_day": "2026-11-02",
-     "peak": 11.2,
-     "final": 10.92,
+     "trades": 2,
+     "start_day": "2026-11-03",
+     "peak": 10.44,
+     "final": 10.18,
      "max_doubles": 0,
      "busted": true
     },
     {
-     "from_trade": 3,
+     "from_trade": 2,
      "trades": 1,
      "start_day": "2026-11-03",
      "peak": 10.0,
@@ -147,7 +144,7 @@
      "busted": true
     },
     {
-     "from_trade": 4,
+     "from_trade": 3,
      "trades": 1,
      "start_day": "2026-11-04",
      "peak": 10.0,
@@ -156,7 +153,7 @@
      "busted": true
     },
     {
-     "from_trade": 5,
+     "from_trade": 4,
      "trades": 1,
      "start_day": "2026-11-04",
      "peak": 10.0,
@@ -165,7 +162,7 @@
      "busted": true
     },
     {
-     "from_trade": 6,
+     "from_trade": 5,
      "trades": 2,
      "start_day": "2026-11-05",
      "peak": 11.78,
@@ -174,7 +171,7 @@
      "busted": true
     },
     {
-     "from_trade": 8,
+     "from_trade": 7,
      "trades": 2,
      "start_day": "2026-11-09",
      "peak": 10.71,
@@ -183,7 +180,7 @@
      "busted": true
     },
     {
-     "from_trade": 10,
+     "from_trade": 9,
      "trades": 2,
      "start_day": "2026-11-13",
      "peak": 10.35,
@@ -192,7 +189,7 @@
      "busted": true
     },
     {
-     "from_trade": 12,
+     "from_trade": 11,
      "trades": 2,
      "start_day": "2026-11-16",
      "peak": 10.53,
@@ -201,7 +198,7 @@
      "busted": true
     },
     {
-     "from_trade": 14,
+     "from_trade": 13,
      "trades": 1,
      "start_day": "2026-11-17",
      "peak": 10.0,
@@ -210,7 +207,7 @@
      "busted": true
     },
     {
-     "from_trade": 15,
+     "from_trade": 14,
      "trades": 1,
      "start_day": "2026-11-17",
      "peak": 10.0,
@@ -219,7 +216,7 @@
      "busted": true
     },
     {
-     "from_trade": 16,
+     "from_trade": 15,
      "trades": 1,
      "start_day": "2026-11-19",
      "peak": 10.0,
@@ -228,7 +225,7 @@
      "busted": true
     },
     {
-     "from_trade": 17,
+     "from_trade": 16,
      "trades": 3,
      "start_day": "2026-11-19",
      "peak": 12.71,
@@ -237,7 +234,7 @@
      "busted": true
     },
     {
-     "from_trade": 20,
+     "from_trade": 19,
      "trades": 1,
      "start_day": "2026-12-04",
      "peak": 10.0,
@@ -246,7 +243,7 @@
      "busted": true
     },
     {
-     "from_trade": 21,
+     "from_trade": 20,
      "trades": 1,
      "start_day": "2026-12-04",
      "peak": 10.0,
@@ -255,7 +252,7 @@
      "busted": true
     },
     {
-     "from_trade": 22,
+     "from_trade": 21,
      "trades": 1,
      "start_day": "2026-12-07",
      "peak": 10.0,
@@ -264,7 +261,7 @@
      "busted": true
     },
     {
-     "from_trade": 23,
+     "from_trade": 22,
      "trades": 2,
      "start_day": "2026-12-07",
      "peak": 10.14,
@@ -273,7 +270,7 @@
      "busted": true
     },
     {
-     "from_trade": 25,
+     "from_trade": 24,
      "trades": 3,
      "start_day": "2026-12-10",
      "peak": 12.09,
@@ -282,7 +279,7 @@
      "busted": true
     },
     {
-     "from_trade": 28,
+     "from_trade": 27,
      "trades": 1,
      "start_day": "2026-12-15",
      "peak": 10.0,
@@ -291,7 +288,7 @@
      "busted": true
     },
     {
-     "from_trade": 29,
+     "from_trade": 28,
      "trades": 3,
      "start_day": "2026-12-15",
      "peak": 10.5,
@@ -300,7 +297,7 @@
      "busted": true
     },
     {
-     "from_trade": 32,
+     "from_trade": 31,
      "trades": 2,
      "start_day": "2026-12-17",
      "peak": 13.38,
@@ -470,27 +467,26 @@
   {
    "name": "Band x1,5",
    "stats": {
-    "n": 22,
-    "win_rate": 0.455,
-    "avg_r": 0.303,
-    "sum_r": 6.66,
+    "n": 21,
+    "win_rate": 0.476,
+    "avg_r": 0.366,
+    "sum_r": 7.69,
     "best_r": 2.07,
-    "worst_r": -1.03,
-    "profit_factor": 3.05,
-    "pnl_1mes_usd": 2506.02,
-    "max_drawdown_1mes_usd": 295.23,
+    "worst_r": -0.53,
+    "profit_factor": 4.45,
+    "pnl_1mes_usd": 2650.0,
+    "max_drawdown_1mes_usd": 175.0,
     "exits": {
-     "STOP": 1,
      "NOISE EXIT": 13,
      "BELL": 8
     },
-    "momentum_trades": 8,
+    "momentum_trades": 7,
     "target_hits": 0
    },
    "challenge": {
     "start": 10.0,
     "risk_frac": 0.1,
-    "final": 8.97,
+    "final": 9.87,
     "peak": 10.0,
     "max_doubles": 0,
     "doubles_now": 0,
@@ -499,24 +495,15 @@
    "challenge_free": {
     "start": 10.0,
     "risk_frac": 0.1,
-    "final": 18.04,
-    "peak": 18.04,
-    "max_doubles": 0,
-    "doubles_now": 0,
+    "final": 20.11,
+    "peak": 20.11,
+    "max_doubles": 1,
+    "doubles_now": 1,
     "bust_trade": null
    },
    "attempts": [
     {
      "from_trade": 0,
-     "trades": 1,
-     "start_day": "2026-11-02",
-     "peak": 10.0,
-     "final": 8.97,
-     "max_doubles": 0,
-     "busted": true
-    },
-    {
-     "from_trade": 1,
      "trades": 1,
      "start_day": "2026-11-03",
      "peak": 10.0,
@@ -525,7 +512,7 @@
      "busted": true
     },
     {
-     "from_trade": 2,
+     "from_trade": 1,
      "trades": 1,
      "start_day": "2026-11-04",
      "peak": 10.0,
@@ -534,7 +521,7 @@
      "busted": true
     },
     {
-     "from_trade": 3,
+     "from_trade": 2,
      "trades": 1,
      "start_day": "2026-11-04",
      "peak": 10.0,
@@ -543,7 +530,7 @@
      "busted": true
     },
     {
-     "from_trade": 4,
+     "from_trade": 3,
      "trades": 3,
      "start_day": "2026-11-04",
      "peak": 13.09,
@@ -552,7 +539,7 @@
      "busted": true
     },
     {
-     "from_trade": 7,
+     "from_trade": 6,
      "trades": 2,
      "start_day": "2026-11-09",
      "peak": 10.71,
@@ -561,7 +548,7 @@
      "busted": true
     },
     {
-     "from_trade": 9,
+     "from_trade": 8,
      "trades": 2,
      "start_day": "2026-11-13",
      "peak": 10.08,
@@ -570,7 +557,7 @@
      "busted": true
     },
     {
-     "from_trade": 11,
+     "from_trade": 10,
      "trades": 3,
      "start_day": "2026-11-16",
      "peak": 10.04,
@@ -579,7 +566,7 @@
      "busted": true
     },
     {
-     "from_trade": 14,
+     "from_trade": 13,
      "trades": 1,
      "start_day": "2026-11-19",
      "peak": 10.0,
@@ -588,7 +575,7 @@
      "busted": true
     },
     {
-     "from_trade": 15,
+     "from_trade": 14,
      "trades": 4,
      "start_day": "2026-11-19",
      "peak": 13.27,
@@ -597,7 +584,7 @@
      "busted": true
     },
     {
-     "from_trade": 19,
+     "from_trade": 18,
      "trades": 1,
      "start_day": "2026-12-15",
      "peak": 10.0,
@@ -606,7 +593,7 @@
      "busted": true
     },
     {
-     "from_trade": 20,
+     "from_trade": 19,
      "trades": 2,
      "start_day": "2026-12-17",
      "peak": 13.38,
@@ -619,29 +606,27 @@
   {
    "name": "Ziel 3R statt 10R",
    "stats": {
-    "n": 35,
-    "win_rate": 0.429,
-    "avg_r": 0.222,
-    "sum_r": 7.78,
-    "best_r": 2.89,
-    "worst_r": -1.03,
-    "profit_factor": 2.06,
-    "pnl_1mes_usd": 2709.44,
+    "n": 33,
+    "win_rate": 0.424,
+    "avg_r": 0.179,
+    "sum_r": 5.92,
+    "best_r": 2.07,
+    "worst_r": -0.74,
+    "profit_factor": 1.94,
+    "pnl_1mes_usd": 2753.75,
     "max_drawdown_1mes_usd": 351.25,
     "exits": {
-     "ZIEL 3R": 1,
-     "STOP": 1,
      "NOISE EXIT": 20,
      "BELL": 13
     },
-    "momentum_trades": 12,
-    "target_hits": 1
+    "momentum_trades": 10,
+    "target_hits": 0
    },
    "challenge": {
     "start": 10.0,
     "risk_frac": 0.1,
-    "final": 11.57,
-    "peak": 12.89,
+    "final": 10.18,
+    "peak": 10.44,
     "max_doubles": 0,
     "doubles_now": 0,
     "bust_trade": 1
@@ -649,8 +634,8 @@
    "challenge_free": {
     "start": 10.0,
     "risk_frac": 0.1,
-    "final": 19.04,
-    "peak": 19.04,
+    "final": 16.46,
+    "peak": 16.46,
     "max_doubles": 0,
     "doubles_now": 0,
     "bust_trade": null
@@ -659,15 +644,6 @@
     {
      "from_trade": 0,
      "trades": 2,
-     "start_day": "2026-11-02",
-     "peak": 12.89,
-     "final": 11.57,
-     "max_doubles": 0,
-     "busted": true
-    },
-    {
-     "from_trade": 2,
-     "trades": 2,
      "start_day": "2026-11-03",
      "peak": 10.44,
      "final": 10.18,
@@ -675,7 +651,7 @@
      "busted": true
     },
     {
-     "from_trade": 4,
+     "from_trade": 2,
      "trades": 1,
      "start_day": "2026-11-03",
      "peak": 10.0,
@@ -684,7 +660,7 @@
      "busted": true
     },
     {
-     "from_trade": 5,
+     "from_trade": 3,
      "trades": 1,
      "start_day": "2026-11-04",
      "peak": 10.0,
@@ -693,7 +669,7 @@
      "busted": true
     },
     {
-     "from_trade": 6,
+     "from_trade": 4,
      "trades": 1,
      "start_day": "2026-11-04",
      "peak": 10.0,
@@ -702,7 +678,7 @@
      "busted": true
     },
     {
-     "from_trade": 7,
+     "from_trade": 5,
      "trades": 2,
      "start_day": "2026-11-05",
      "peak": 11.78,
@@ -711,7 +687,7 @@
      "busted": true
     },
     {
-     "from_trade": 9,
+     "from_trade": 7,
      "trades": 2,
      "start_day": "2026-11-09",
      "peak": 10.71,
@@ -720,7 +696,7 @@
      "busted": true
     },
     {
-     "from_trade": 11,
+     "from_trade": 9,
      "trades": 2,
      "start_day": "2026-11-13",
      "peak": 10.35,
@@ -729,7 +705,7 @@
      "busted": true
     },
     {
-     "from_trade": 13,
+     "from_trade": 11,
      "trades": 2,
      "start_day": "2026-11-16",
      "peak": 10.53,
@@ -738,7 +714,7 @@
      "busted": true
     },
     {
-     "from_trade": 15,
+     "from_trade": 13,
      "trades": 1,
      "start_day": "2026-11-17",
      "peak": 10.0,
@@ -747,7 +723,7 @@
      "busted": true
     },
     {
-     "from_trade": 16,
+     "from_trade": 14,
      "trades": 1,
      "start_day": "2026-11-17",
      "peak": 10.0,
@@ -756,7 +732,7 @@
      "busted": true
     },
     {
-     "from_trade": 17,
+     "from_trade": 15,
      "trades": 1,
      "start_day": "2026-11-19",
      "peak": 10.0,
@@ -765,7 +741,7 @@
      "busted": true
     },
     {
-     "from_trade": 18,
+     "from_trade": 16,
      "trades": 3,
      "start_day": "2026-11-19",
      "peak": 12.71,
@@ -774,7 +750,7 @@
      "busted": true
     },
     {
-     "from_trade": 21,
+     "from_trade": 19,
      "trades": 1,
      "start_day": "2026-12-04",
      "peak": 10.0,
@@ -783,7 +759,7 @@
      "busted": true
     },
     {
-     "from_trade": 22,
+     "from_trade": 20,
      "trades": 1,
      "start_day": "2026-12-04",
      "peak": 10.0,
@@ -792,7 +768,7 @@
      "busted": true
     },
     {
-     "from_trade": 23,
+     "from_trade": 21,
      "trades": 1,
      "start_day": "2026-12-07",
      "peak": 10.0,
@@ -801,7 +777,7 @@
      "busted": true
     },
     {
-     "from_trade": 24,
+     "from_trade": 22,
      "trades": 2,
      "start_day": "2026-12-07",
      "peak": 10.14,
@@ -810,7 +786,7 @@
      "busted": true
     },
     {
-     "from_trade": 26,
+     "from_trade": 24,
      "trades": 3,
      "start_day": "2026-12-10",
      "peak": 12.09,
@@ -819,7 +795,7 @@
      "busted": true
     },
     {
-     "from_trade": 29,
+     "from_trade": 27,
      "trades": 1,
      "start_day": "2026-12-15",
      "peak": 10.0,
@@ -828,7 +804,7 @@
      "busted": true
     },
     {
-     "from_trade": 30,
+     "from_trade": 28,
      "trades": 3,
      "start_day": "2026-12-15",
      "peak": 10.5,
@@ -837,7 +813,7 @@
      "busted": true
     },
     {
-     "from_trade": 33,
+     "from_trade": 31,
      "trades": 2,
      "start_day": "2026-12-17",
      "peak": 13.38,
@@ -849,140 +825,137 @@
   }
  ],
  "buy_hold": {
-  "from": "2026-11-02",
-  "to": "2026-12-22",
-  "pts": -262.75,
-  "usd_1mes": -1313.75
+  "from": "2026-11-03",
+  "to": "2026-12-23",
+  "pts": -137.75,
+  "usd_1mes": -688.75
  },
  "desk": null,
  "main": {
   "name": "Wie im Video",
   "stats": {
-   "n": 34,
-   "win_rate": 0.441,
-   "avg_r": 0.195,
-   "sum_r": 6.65,
+   "n": 33,
+   "win_rate": 0.424,
+   "avg_r": 0.179,
+   "sum_r": 5.92,
    "best_r": 2.07,
    "worst_r": -0.74,
-   "profit_factor": 2.05,
-   "pnl_1mes_usd": 2778.75,
+   "profit_factor": 1.94,
+   "pnl_1mes_usd": 2753.75,
    "max_drawdown_1mes_usd": 351.25,
    "equity_1mes_usd": [
-    25.0,
-    57.5,
-    8.75,
-    -13.75,
-    -76.25,
-    -170.0,
-    888.75,
-    708.75,
-    950.0,
-    855.0,
-    956.25,
-    940.0,
-    1107.5,
-    1005.0,
-    910.0,
-    832.5,
-    756.25,
-    1048.75,
-    1770.0,
-    1747.5,
-    1677.5,
-    1585.0,
-    1525.0,
-    1562.5,
-    1448.75,
-    2005.0,
-    2010.0,
-    1908.75,
-    1898.75,
-    1943.75,
-    2127.5,
-    2046.25,
-    2473.75,
-    2778.75
+    32.5,
+    -16.25,
+    -38.75,
+    -101.25,
+    -195.0,
+    863.75,
+    683.75,
+    925.0,
+    830.0,
+    931.25,
+    915.0,
+    1082.5,
+    980.0,
+    885.0,
+    807.5,
+    731.25,
+    1023.75,
+    1745.0,
+    1722.5,
+    1652.5,
+    1560.0,
+    1500.0,
+    1537.5,
+    1423.75,
+    1980.0,
+    1985.0,
+    1883.75,
+    1873.75,
+    1918.75,
+    2102.5,
+    2021.25,
+    2448.75,
+    2753.75
    ],
    "exits": {
-    "NOISE EXIT": 21,
+    "NOISE EXIT": 20,
     "BELL": 13
    },
-   "momentum_trades": 11,
+   "momentum_trades": 10,
    "target_hits": 0
   },
   "challenge": {
    "start": 10.0,
    "risk_frac": 0.1,
-   "final": 10.92,
-   "peak": 11.2,
+   "final": 10.18,
+   "peak": 10.44,
    "max_doubles": 0,
    "doubles_now": 0,
-   "bust_trade": 2,
+   "bust_trade": 1,
    "path": [
     10.0,
-    10.73,
-    11.2,
-    10.92
+    10.44,
+    10.18
    ]
   },
   "challenge_free": {
    "start": 10.0,
    "risk_frac": 0.1,
-   "final": 17.66,
-   "peak": 17.66,
+   "final": 16.46,
+   "peak": 16.46,
    "max_doubles": 0,
    "doubles_now": 0,
    "bust_trade": null,
    "path": [
     10.0,
-    10.73,
-    11.2,
-    10.92,
+    10.44,
+    10.18,
+    10.04,
+    9.67,
+    9.08,
+    10.7,
+    10.05,
     10.77,
-    10.37,
-    9.74,
-    11.47,
-    10.78,
-    11.55,
-    11.0,
-    11.38,
-    11.28,
-    11.87,
-    11.55,
-    11.26,
-    11.04,
-    10.83,
-    11.71,
-    13.76,
-    13.64,
-    12.64,
-    12.04,
-    11.76,
-    11.92,
-    11.38,
-    13.74,
-    13.77,
-    12.97,
-    12.93,
-    13.09,
-    13.58,
-    13.2,
-    15.04,
-    17.66
+    10.26,
+    10.62,
+    10.51,
+    11.07,
+    10.77,
+    10.5,
+    10.29,
+    10.1,
+    10.92,
+    12.83,
+    12.72,
+    11.78,
+    11.22,
+    10.96,
+    11.11,
+    10.62,
+    12.81,
+    12.84,
+    12.1,
+    12.06,
+    12.2,
+    12.66,
+    12.31,
+    14.02,
+    16.46
    ]
   },
   "attempts": [
    {
     "from_trade": 0,
-    "trades": 3,
-    "start_day": "2026-11-02",
-    "peak": 11.2,
-    "final": 10.92,
+    "trades": 2,
+    "start_day": "2026-11-03",
+    "peak": 10.44,
+    "final": 10.18,
     "max_doubles": 0,
     "busted": true
    },
    {
-    "from_trade": 3,
+    "from_trade": 2,
     "trades": 1,
     "start_day": "2026-11-03",
     "peak": 10.0,
@@ -991,7 +964,7 @@
     "busted": true
    },
    {
-    "from_trade": 4,
+    "from_trade": 3,
     "trades": 1,
     "start_day": "2026-11-04",
     "peak": 10.0,
@@ -1000,7 +973,7 @@
     "busted": true
    },
    {
-    "from_trade": 5,
+    "from_trade": 4,
     "trades": 1,
     "start_day": "2026-11-04",
     "peak": 10.0,
@@ -1009,7 +982,7 @@
     "busted": true
    },
    {
-    "from_trade": 6,
+    "from_trade": 5,
     "trades": 2,
     "start_day": "2026-11-05",
     "peak": 11.78,
@@ -1018,7 +991,7 @@
     "busted": true
    },
    {
-    "from_trade": 8,
+    "from_trade": 7,
     "trades": 2,
     "start_day": "2026-11-09",
     "peak": 10.71,
@@ -1027,7 +1000,7 @@
     "busted": true
    },
    {
-    "from_trade": 10,
+    "from_trade": 9,
     "trades": 2,
     "start_day": "2026-11-13",
     "peak": 10.35,
@@ -1036,7 +1009,7 @@
     "busted": true
    },
    {
-    "from_trade": 12,
+    "from_trade": 11,
     "trades": 2,
     "start_day": "2026-11-16",
     "peak": 10.53,
@@ -1045,7 +1018,7 @@
     "busted": true
    },
    {
-    "from_trade": 14,
+    "from_trade": 13,
     "trades": 1,
     "start_day": "2026-11-17",
     "peak": 10.0,
@@ -1054,7 +1027,7 @@
     "busted": true
    },
    {
-    "from_trade": 15,
+    "from_trade": 14,
     "trades": 1,
     "start_day": "2026-11-17",
     "peak": 10.0,
@@ -1063,7 +1036,7 @@
     "busted": true
    },
    {
-    "from_trade": 16,
+    "from_trade": 15,
     "trades": 1,
     "start_day": "2026-11-19",
     "peak": 10.0,
@@ -1072,7 +1045,7 @@
     "busted": true
    },
    {
-    "from_trade": 17,
+    "from_trade": 16,
     "trades": 3,
     "start_day": "2026-11-19",
     "peak": 12.71,
@@ -1081,7 +1054,7 @@
     "busted": true
    },
    {
-    "from_trade": 20,
+    "from_trade": 19,
     "trades": 1,
     "start_day": "2026-12-04",
     "peak": 10.0,
@@ -1090,7 +1063,7 @@
     "busted": true
    },
    {
-    "from_trade": 21,
+    "from_trade": 20,
     "trades": 1,
     "start_day": "2026-12-04",
     "peak": 10.0,
@@ -1099,7 +1072,7 @@
     "busted": true
    },
    {
-    "from_trade": 22,
+    "from_trade": 21,
     "trades": 1,
     "start_day": "2026-12-07",
     "peak": 10.0,
@@ -1108,7 +1081,7 @@
     "busted": true
    },
    {
-    "from_trade": 23,
+    "from_trade": 22,
     "trades": 2,
     "start_day": "2026-12-07",
     "peak": 10.14,
@@ -1117,7 +1090,7 @@
     "busted": true
    },
    {
-    "from_trade": 25,
+    "from_trade": 24,
     "trades": 3,
     "start_day": "2026-12-10",
     "peak": 12.09,
@@ -1126,7 +1099,7 @@
     "busted": true
    },
    {
-    "from_trade": 28,
+    "from_trade": 27,
     "trades": 1,
     "start_day": "2026-12-15",
     "peak": 10.0,
@@ -1135,7 +1108,7 @@
     "busted": true
    },
    {
-    "from_trade": 29,
+    "from_trade": 28,
     "trades": 3,
     "start_day": "2026-12-15",
     "peak": 10.5,
@@ -1144,7 +1117,7 @@
     "busted": true
    },
    {
-    "from_trade": 32,
+    "from_trade": 31,
     "trades": 2,
     "start_day": "2026-12-17",
     "peak": 13.38,
@@ -1154,23 +1127,6 @@
    }
   ],
   "trades": [
-   {
-    "day": "2026-11-02",
-    "side": "LONG",
-    "kind": "Momentum",
-    "entry_time": "10:00",
-    "entry": 7659.0,
-    "stop": 7652.104996995567,
-    "target": 7727.950030044334,
-    "risk_pts": 6.89500300443342,
-    "exit_time": "11:00",
-    "exit": 7664.75,
-    "reason": "NOISE EXIT",
-    "breakeven": true,
-    "pts": 5.75,
-    "r_net": 0.725162845728283,
-    "pnl_usd": 25.0
-   },
    {
     "day": "2026-11-03",
     "side": "LONG",
